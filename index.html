@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <title> Medical Terminology </title>
+  <meta name="description"
+    content="Course resources for ANAT 210 Medical Terminology. Terminology, word roots, prefixes, suffixes, and clinical abbreviations.">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%231e3a8a'/><path d='M32 14v36M14 32h36' stroke='white' stroke-width='6' stroke-linecap='round'/></svg>">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Pixelify+Sans:wght@500;700&display=swap"
+    rel="stylesheet">
+  <style>
+    /* ===== COLORS: edit here ===== */
+    :root {
+      --bg: #ffd1e6;
+      --bg2: #ffc0dc;
+      --pink: #ff5fa2;
+      --hot: #e83e8c;
+      --lilac: #c9a7ff;
+      --mint: #9ff0d0;
+      --sun: #ffe066;
+      --ink: #4a1942;
+      --paper: #fff8fc
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none
+    }
+
+    html,
+    body {
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg)
+    }
+
+    body,
+    button,
+    input {
+      font-family: 'Pixelify Sans', 'Baloo Bhaijaan 2', system-ui, sans-serif;
+      font-size: 19px;
+      color: var(--ink)
+    }
+
+    #bg {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      display: none
+    }
+
+    .open #bg {
+      display: block
+    }
+
+    #bg:before {
+      content: "";
+      position: absolute;
+      inset: -64px;
+      background: conic-gradient(var(--bg2) 25%, var(--bg) 0 50%, var(--bg2) 0 75%, var(--bg) 0) 0 0/64px 64px;
+      animation: scroll 4s linear infinite
+    }
+
+    @keyframes scroll {
+      to {
+        transform: translate(64px, 64px)
+      }
+    }
+
+    #bg svg {
+      position: absolute;
+      bottom: -60px;
+      animation: rise linear infinite;
+      opacity: .8
+    }
+
+    @keyframes rise {
+      to {
+        transform: translateY(-118vh) rotate(25deg)
+      }
+    }
+
+    #app {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 20px 20px calc(96px + env(safe-area-inset-bottom))
+    }
+
+    #scene {
+      margin: auto;
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      text-align: center
+    }
+
+    #scene>* {
+      animation: pop .4s cubic-bezier(.3, 1.6, .5, 1) backwards
+    }
+
+    @keyframes pop {
+      from {
+        transform: scale(.3);
+        opacity: 0
+      }
+    }
+
+    h1 {
+      font-size: 30px;
+      line-height: 1.2;
+      color: #fff;
+      text-shadow: 3px 0 var(--ink), -3px 0 var(--ink), 0 3px var(--ink), 0 -3px var(--ink), 0 7px var(--hot)
+    }
+
+    .box,
+    button,
+    input,
+    canvas {
+      border: 0;
+      border-radius: 0;
+      background: var(--paper);
+      box-shadow: 0 -4px var(--ink), 0 4px var(--ink), -4px 0 var(--ink), 4px 0 var(--ink)
+    }
+
+    .box {
+      width: 100%;
+      padding: 14px;
+      line-height: 1.4
+    }
+
+    button {
+      width: 100%;
+      max-width: 310px;
+      padding: 13px;
+      font-weight: 700;
+      background: var(--pink);
+      color: #fff;
+      text-shadow: 2px 2px var(--ink);
+      box-shadow: 0 -4px var(--ink), -4px 0 var(--ink), 4px 0 var(--ink), 0 4px var(--ink), 0 10px var(--hot), 0 14px var(--ink);
+      margin-bottom: 10px;
+      touch-action: manipulation;
+      transition: transform .2s
+    }
+
+    button:nth-of-type(2n) {
+      background: #9b6bea
+    }
+
+    button:active {
+      translate: 0 7px
+    }
+
+    input {
+      width: 100%;
+      max-width: 260px;
+      padding: 12px;
+      text-align: center
+    }
+
+    svg {
+      shape-rendering: crispEdges;
+      overflow: visible;
+      height: auto;
+      max-width: 100%
+    }
+
+    .cat,
+    .girl {
+      width: 170px;
+      flex: none
+    }
+
+    .fat {
+      width: 260px
+    }
+
+    .cat {
+      animation: bob .8s steps(3) infinite alternate !important
+    }
+
+    .cat .armL {
+      animation: wave .5s steps(2) infinite alternate
+    }
+
+    .cat .armR {
+      animation: wave .5s -.5s steps(2) infinite alternate
+    }
+
+    .cat .tail {
+      animation: wag .7s steps(2) infinite alternate
+    }
+
+    .cat .eyes {
+      animation: blink 3s infinite;
+      transform-box: fill-box;
+      transform-origin: center
+    }
+
+    @keyframes bob {
+      to {
+        transform: translateY(-10px)
+      }
+    }
+
+    @keyframes wave {
+      to {
+        transform: translateY(-6px)
+      }
+    }
+
+    @keyframes wag {
+      to {
+        transform: translateX(3px)
+      }
+    }
+
+    @keyframes blink {
+
+      94%,
+      100% {
+        transform: scaleY(1)
+      }
+
+      97% {
+        transform: scaleY(.15)
+      }
+    }
+
+    .walk {
+      animation: walk 1.8s steps(14) backwards, bob .3s 6 alternate !important
+    }
+
+    @keyframes walk {
+      from {
+        translate: -70vw
+      }
+    }
+
+    .shake {
+      animation: shake .1s 6 alternate !important
+    }
+
+    @keyframes shake {
+      from {
+        translate: -9px
+      }
+
+      to {
+        translate: 9px
+      }
+    }
+
+    canvas {
+      width: 100%;
+      height: 56vh;
+      touch-action: none;
+      background: #bfe6ff
+    }
+
+    .fall {
+      position: fixed;
+      top: -30px;
+      width: 22px;
+      z-index: 5;
+      pointer-events: none;
+      animation: fall 2.4s linear forwards
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg)
+      }
+    }
+
+    #note {
+      position: fixed;
+      left: 16px;
+      right: 16px;
+      bottom: calc(14px + env(safe-area-inset-bottom));
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 6;
+      pointer-events: none;
+      transform: translateY(180%);
+      transition: transform .35s cubic-bezier(.3, 1.5, .5, 1)
+    }
+
+    #note.on {
+      transform: none
+    }
+
+    #note svg {
+      width: 64px;
+      flex: none
+    }
+
+    #note p {
+      flex: 1;
+      padding: 10px;
+      font-size: 17px
+    }
+
+    .up,
+    .naw {
+      display: none
+    }
+
+    .yay .idle,
+    .no .idle {
+      display: none
+    }
+
+    .yay .up,
+    .no .naw {
+      display: inline
+    }
+
+    .cat.yay {
+      animation: jump .35s ease-out infinite alternate !important
+    }
+
+    @keyframes jump {
+      to {
+        transform: translateY(-34px) scale(1.06)
+      }
+    }
+
+    .cat.no {
+      animation: shake .15s infinite alternate !important
+    }
+
+    .finger {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+      animation: finger .22s ease-in-out infinite alternate
+    }
+
+    @keyframes finger {
+      from {
+        transform: rotate(-35deg)
+      }
+
+      to {
+        transform: rotate(35deg)
+      }
+    }
+
+    .cat.drop {
+      animation: drop .8s cubic-bezier(.5, 0, .9, .6) backwards !important
+    }
+
+    @keyframes drop {
+      from {
+        translate: 0 -100vh
+      }
+    }
+
+    .row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      width: 100%
+    }
+
+    .row .girl {
+      width: 48%
+    }
+
+    .hano {
+      transform-origin: bottom
+    }
+
+    .slot {
+      min-height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      outline: 8px dashed var(--sun);
+      outline-offset: 8px;
+      animation: lights .3s steps(2) infinite alternate
+    }
+
+    @keyframes lights {
+      to {
+        outline-color: var(--hot)
+      }
+    }
+
+    #scene .stage {
+      position: fixed;
+      inset: 0;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 20px;
+      overflow: hidden;
+      background: #2a0f33;
+      animation: fade 1.2s
+    }
+
+    @keyframes fade {
+      from {
+        opacity: 0
+      }
+    }
+
+    .stage:before {
+      content: "";
+      position: absolute;
+      width: 220vmax;
+      height: 220vmax;
+      background: repeating-conic-gradient(#ffffff18 0 10deg, transparent 0 20deg);
+      animation: spin 9s linear infinite
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    .stage>* {
+      position: relative
+    }
+
+    .huge {
+      font-size: 64px;
+      color: #fff;
+      text-shadow: 4px 4px var(--hot);
+      animation: pop .5s cubic-bezier(.3, 2, .5, 1)
+    }
+
+    .slide {
+      width: 230px;
+      animation: slide 1.1s cubic-bezier(.3, 1.5, .5, 1)
+    }
+
+    @keyframes slide {
+      from {
+        transform: translateX(110vw) rotate(25deg)
+      }
+    }
+
+    input {
+      user-select: text;
+      -webkit-user-select: text
+    }
+
+    .arena {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: repeat(3, 70px);
+      gap: 20px 14px;
+      width: 100%
+    }
+
+    .arena button {
+      margin: 0;
+      padding: 4px;
+      font-size: 16px;
+      line-height: 1.15
+    }
+
+    .reply {
+      min-height: 64px
+    }
+
+    .girl.give {
+      width: 230px;
+      margin-top: -60px;
+      animation: give 1.6s cubic-bezier(.3, 1.4, .5, 1) backwards !important;
+      z-index: 5;
+    }
+
+    @keyframes give {
+      from {
+        transform: scale(.2) translateY(-120px)
+      }
+    }
+
+    .out .flame {
+      display: none
+    }
+
+    .jumpy {
+      animation: jump .35s ease-out infinite alternate !important
+    }
+
+    .run {
+      animation: run 1.4s steps(12) forwards !important
+    }
+
+    @keyframes run {
+      to {
+        translate: 110vw
+      }
+    }
+
+    .arena {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      width: 100%
+    }
+
+    .arena button {
+      margin: 0;
+      max-width: none;
+      font-size: 17px;
+      min-height: 64px
+    }
+
+    .arena button.runner {
+      width: 100%;
+      align-self: center;
+      transition: transform .14s;
+      animation: none
+    }
+
+    .peek {
+      position: fixed;
+      bottom: -10px;
+      width: 170px;
+      z-index: 8;
+      pointer-events: none
+    }
+
+    .peek.sad {
+      left: -80px;
+      rotate: 28deg;
+      animation: up .7s cubic-bezier(.3, 1.4, .5, 1) !important
+    }
+
+    .peek.happy {
+      right: 0;
+      animation: side .7s cubic-bezier(.3, 1.4, .5, 1), jump .3s .7s ease-out infinite alternate !important
+    }
+
+    @keyframes up {
+      from {
+        translate: -120px 260px
+      }
+    }
+
+    @keyframes side {
+      from {
+        translate: 220px 0
+      }
+    }
+
+    .row svg.fighter {
+      width: 33%
+    }
+
+    .lunge {
+      animation: lunge .35s !important
+    }
+
+    @keyframes lunge {
+      50% {
+        translate: 40px -20px;
+        rotate: 15deg
+      }
+    }
+
+    .flyaway {
+      animation: fly 1s forwards !important
+    }
+
+    @keyframes fly {
+      to {
+        translate: 80vw -60vh;
+        rotate: 720deg
+      }
+    }
+
+    #lock {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      overflow: auto;
+      background: #f4f6fb;
+      color: #1f2a44;
+      font: 16px system-ui, sans-serif
+    }
+
+    #lock header {
+      background: #1e3a8a;
+      color: #fff;
+      padding: 18px 20px;
+      font-weight: 600
+    }
+
+    #lock form,
+    #lock ul {
+      max-width: 380px;
+      margin: 24px auto;
+      padding: 22px;
+      background: #fff;
+      border: 1px solid #dbe1ee;
+      border-radius: 10px;
+      list-style: none
+    }
+
+    #lock li {
+      padding: 8px 0;
+      color: #667
+    }
+
+    #lock h2 {
+      font-size: 20px
+    }
+
+    #lock p {
+      margin: 8px 0 16px;
+      color: #667;
+      line-height: 1.5
+    }
+
+    #lock input,
+    #lock button {
+      display: block;
+      width: 100%;
+      max-width: none;
+      margin: 0 0 10px;
+      padding: 12px;
+      font: 16px system-ui, sans-serif;
+      border-radius: 6px;
+      box-shadow: none;
+      text-shadow: none;
+      text-align: left
+    }
+
+    #lock input {
+      background: #fff;
+      color: #1f2a44;
+      border: 1px solid #aab4cc
+    }
+
+    #lock button {
+      background: #1e3a8a;
+      color: #fff;
+      border: 0;
+      text-align: center
+    }
+
+    #lock small {
+      color: #b42318
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ==========================================================
+     EDIT ONLY THIS BLOCK. Change the words between the quotes.
+     ========================================================== -->
+  <script>
+    const PASSWORD = "26/12/2007";
+
+    const SITE = {   // the disguise she sees first
+      course: "ANAT 210", name: "Medical Terminology", note: "Course portal. Enter your access code to open the study materials.",
+      hint: "Access code", button: "Sign in", wrong: "Incorrect access code. Please try again.",
+      units: ["Unit 1: Word roots", "Unit 2: Prefixes and suffixes", "Unit 3: Clinical abbreviations"],
+    };
+
+    const SETTINGS = {
+      foodGoal: 20, warnEvery: 2, fallSpeed: 170, spawnEvery: 0.75, sound: true,
+      blowLevel: 0.2,      // lower = easier to blow the candles
+      swordHits: 4,
+      showLetter: false,   // true shows TEXT.message at the very end
+    };
+
+    const TEXT = {
+      intro: ["OH?", "JOOMY HAS ENTERED THE GAME.", "Name: joomy", "Cuteness: way too much",
+        "Attitude: a little dramatic, still adorable", "Status: HANO'S FAVOURITE PERSON"],
+      start: "COME ON JOOMY!", next: "Next",
+      adventureTitle: "NOW LET'S GO ON AN ADVENTURE!",
+      adventureSub: "To discover the surprise at the end...",
+      gameTitle: "FEED UR HANO!", gameHint: "Drag Joomy left and right", gameStart: "Start catching",
+      caught: "Food", dropped: "Dropped",
+      warning: "Oh no, like this u wont be able to feed ur HANO",
+      gameNote: "Joomy, ur Hano is starving.",
+      gameWin: "FINALLY YAY! Now u can feed ur Hano. But dw, he wont eat the cat : )",
+      feedTitle: "Feed ur Hano", feedButton: "Feed him, Joomy",
+      feedLines: ["Yum. Joomy food tastes better", "More please", "Hano is getting happier :D", "Hano is never full, but Hano loves u 🤍"],
+      fightTitle: "That cat wants ur Hano!", fightButton: "ATTACK", fightReady: "Protect him, Joomy!",
+      fightHits: ["Nice hit!", "The cat is shocked.", "One more, my warrior!", "JOOMY WINS. Hano is safe, and he is all yours."],
+      quizNote: "Think carefully, Joomy.",
+      winTitle: "MY JOOMY WINS EVERYTHING", rewardIntro: "Your reward is...", openReward: "Open it, birthday girl",
+      count: ["3", "2", "1"], reward: "HANOOOO!!",
+      cake1: "WAITTTTT. ONE LAST THING...", cake2: "HEREEEE. THIS ONE IS ALL YOURS.", cake3: "NOW BLOW YOUR CANDLES!!",
+      blowReady: "", blowDone: "I blew them", blown: "YAAAY! Happy birthday my Joomy!",
+      flowerTake: "Take the flower",
+      birthday: "Happy birthday, my Joomy", replay: "Play again",
+      message: "بحبك يا احلي جومي، وكل سنة وانتي طيبة",
+      hungerIntro: "Oh no! Hano is crying... he's so hungry!",
+      hungerHelp: "Help Joomy catch food for Hano!",
+    };
+
+    /* QUESTIONS: copy a block to add one.
+       ok:true  = she moves on          ok:false = she stays
+       run:true = button escapes        hano:"sad" or "happy" = Hano appears  */
+    const QUESTIONS = [
+      {
+        q: "What's more valuable?", answers: [
+          { text: "A delicious shawerma", ok: true, reply: "YESSSSS. FINALLY SOMEONE WHO UNDERSTANDS WHAT ACTUALLY MATTERS" },
+          { text: "A brand new iPhone", ok: false, reply: "NO NO NO, WHO EVEN PICKS A PHONE OVER HAPPINESS", run: true },
+        ]
+      },
+      {
+        q: "Who's more adorable?", answers: [
+          { text: "My Joomy", ok: true, reply: "CORRECT ANSWER. EVEN THE CATS AGREE" },
+          { text: "A little catto", ok: false, reply: "WHAT????!! PROB U HAVENT SEEN URSELF RECENTLY", run: true },
+        ]
+      },
+      {
+        q: "Choose one!", answers: [
+          { text: "Ur Hano", ok: true, reply: "OFC. Shawerma is nice and all but I'm clearly better : )", hano: "happy" },
+          { text: "Shawerma", ok: false, reply: "No no no... u broke Hano's heart : (", hano: "sad", run: true },
+        ]
+      },
+      {
+        q: "Who deserves more compliments?", answers: [
+          { text: "My Joomy", ok: true, reply: "CORRECT. FINALLY A QUESTION WITH SOME LOGIC" },
+          { text: "The byotyfol cute girl in front of the screen", ok: true, reply: "CORRECT. FINALLY A QUESTION WITH SOME LOGIC" },
+        ]
+      },
+      {
+        q: "What's cuter?", answers: [
+          { text: "My Joomy saying my name", ok: true, reply: "YESSS. I KNEW YOU HAD EXCELLENT TASTE" },
+          { text: "A smol cat sneezing", ok: true, reply: "THAT KITTEN HAS SOME SERIOUS COMPETITION" },
+        ]
+      },
+    ];
+  </script>
+  <div id="lock">
+    <header></header>
+    <form>
+      <h2></h2>
+      <p></p><input type="password" autocomplete="off" autocapitalize="none"><button></button><small></small>
+    </form>
+    <ul></ul>
+  </div>
+  <div id="bg"></div>
+  <main id="app">
+    <div id="scene"></div>
+  </main>
+  <div id="note"><i></i>
+    <p class="box" dir="auto"></p>
+  </div>
+
+  <script>
+    /* ===================== PIXEL ART ===================== */
+    const K = '#4a1942', O = '#ffa552', C = '#fff0d6', W = '#ffffff', P = '#ff7bb0', S = '#f4c29a', BR = '#b96a35', Y = '#ffd84d', R = '#f2495c', G = '#7ed957', T = '#eebd72';
+    const r = (x, y, w, h, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
+    const b = (x, y, w, h, c) => r(x - 1, y, w + 2, h, K) + r(x, y - 1, w, h + 2, K) + r(x, y, w, h, c);   // outlined pixel block
+    const g = (cls, s) => `<g class="${cls}">${s}</g>`;
+    const svg = (w, h, s, cls = '') => `<svg xmlns="http://www.w3.org/2000/svg" class="${cls}" width="${w * 6}" height="${h * 6}" viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges">${s}</svg>`;
+
+    function catArt(fat, cls = '') {
+      const body = fat ? b(4, 22, 36, 15, O) + r(10, 25, 24, 11, C) : b(12, 23, 20, 13, O) + r(17, 26, 10, 9, C);
+      return svg(44, 40,
+        g('tail', b(36, 27, 5, 4, O) + b(39, 19, 3, 9, O)) + body +
+        b(10, 5, 6, 6, O) + b(28, 5, 6, 6, O) + r(12, 6, 2, 3, P) + r(30, 6, 2, 3, P) +
+        b(9, 9, 26, 15, O) + r(19, 9, 1, 3, BR) + r(22, 9, 1, 4, BR) + r(25, 9, 1, 3, BR) +
+        g('eyes', r(14, 13, 4, 5, K) + r(26, 13, 4, 5, K) + r(14, 13, 2, 2, W) + r(26, 13, 2, 2, W)) +
+        r(11, 19, 3, 2, P) + r(30, 19, 3, 2, P) + r(19, 18, 6, 4, C) + r(21, 18, 2, 1, P) + r(20, 20, 1, 1, K) + r(21, 21, 2, 1, K) + r(23, 20, 1, 1, K) +
+        r(4, 17, 4, 1, K) + r(4, 20, 4, 1, K) + r(36, 17, 4, 1, K) + r(36, 20, 4, 1, K) +
+        g('idle', g('armL', b(fat ? 2 : 7, 26, 5, 7, O) + r(fat ? 2 : 7, 31, 5, 2, C)) + g('armR', b(fat ? 37 : 32, 26, 5, 7, O) + r(fat ? 37 : 32, 31, 5, 2, C))) +
+        g('up', b(fat ? 1 : 4, 9, 5, 15, O) + r(fat ? 1 : 4, 9, 5, 3, C) + b(fat ? 38 : 35, 9, 5, 15, O) + r(fat ? 38 : 35, 9, 5, 3, C)) +
+        g('naw', b(fat ? 2 : 7, 26, 5, 7, O) + b(37, 23, 5, 9, O) + r(37, 23, 5, 2, C) + g('finger', b(39, 14, 1, 8, C))) +
+        b(13, 37, 7, 2, C) + b(24, 37, 7, 2, C), 'cat ' + cls);
+    }
+
+    const E = (cx, cy, rx, ry, c) => { let o = ''; for (let y = -ry; y <= ry; y++) { const w = Math.round(rx * Math.sqrt(1 - (y / (ry + .5)) ** 2)); o += r(cx - w, cy + y, w * 2, 1, c); } return o; };
+    const round = (cx, cy, rx, ry, c) => E(cx, cy, rx + 1, ry + 1, K) + E(cx, cy, rx, ry, c);
+    const frame_ = (x, y, w, h) => { const c = '#3f6fc4'; return r(x + 1, y, w - 2, 1, c) + r(x + 1, y + h - 1, w - 2, 1, c) + r(x, y + 1, 1, h - 2, c) + r(x + w - 1, y + 1, 1, h - 2, c); };
+    const JK = '#2f66ad', BN = '#a8795a', BG = '#ead7b8', NV = '#2b3766', HR = '#6b4226', PL = '#d9c29c';
+
+    const FR = '#3f6fc4';
+    const specs = (x, y, c, left) => r(x + 1, y, 6, 1, c) + r(x, y + 1, 1, 3, c) + r(x + 7, y + 1, 1, 3, c) + r(x + 1, y + 4, 1, 1, c) + r(x + 6, y + 4, 1, 1, c) + r(x + 2, y + 5, 4, 1, c) + r(left ? x - 2 : x + 8, y + 1, 2, 1, c);
+    const smile = y => r(21, y, 1, 1, '#a8434f') + r(22, y + 1, 4, 1, '#a8434f') + r(26, y, 1, 1, '#a8434f');
+
+    /* Joomy */
+    const girl = plate => svg(48, 60,
+      b(20, 50, 3, 7, NV) + b(25, 50, 3, 7, NV) + b(18, 57, 5, 2, W) + b(25, 57, 5, 2, W) +
+      b(15, 39, 2, 9, JK) + b(31, 39, 2, 9, JK) + b(18, 37, 12, 13, JK) + r(23, 40, 2, 10, '#1f4a82') +
+      round(24, 23, 12, 13, W) + round(24, 35, 7, 2, W) +
+      E(24, 24, 10, 10, S) + r(17, 14, 14, 2, W) +
+      b(18, 36, 12, 3, '#DBA892') + r(20, 36, 2, 3, W) + r(26, 36, 2, 3, W) + b(25, 39, 4, 8, '#DBA892') + r(25, 41, 4, 1, W) + r(25, 44, 4, 1, W) +
+      r(18, 22, 3, 3, '#3a2015') + r(27, 22, 3, 3, '#3a2015') + r(18, 22, 1, 1, W) + r(27, 22, 1, 1, W) +
+      specs(15, 21, '#d4a017', true) + specs(25, 21, '#d4a017') + r(23, 22, 2, 1, '#d4a017') +
+      r(16, 28, 3, 1, P) + r(29, 28, 3, 1, P) + smile(29) +
+      (plate ? b(9, 48, 30, 3, W) + b(14, 52, 20, 1, '#d8d0e8') + b(8, 47, 3, 3, S) + b(37, 47, 3, 3, S) : b(15, 48, 2, 2, S) + b(31, 48, 2, 2, S)),
+      'girl');
+    const girlArt = girl(false);
+
+    /* Hano */
+    const hano = up => svg(48, 60,
+      b(19, 47, 4, 10, NV) + b(25, 47, 4, 10, NV) + b(17, 57, 6, 2, BR) + b(25, 57, 6, 2, BR) +
+      (up ? b(12, 22, 3, 14, PL) + b(33, 22, 3, 14, PL) + b(12, 18, 3, 3, S) + b(33, 18, 3, 3, S) : b(14, 34, 2, 11, PL) + b(32, 34, 2, 11, PL) + b(14, 45, 2, 2, S) + b(32, 45, 2, 2, S)) +
+      b(17, 33, 14, 14, PL) + r(17, 43, 14, 1, W) + r(17, 45, 14, 1, W) +
+      b(21, 32, 6, 3, W) + r(23, 34, 2, 2, PL) + r(23, 31, 2, 2, S) +
+      b(13, 21, 1, 3, S) + b(34, 21, 1, 3, S) + round(24, 21, 9, 10, S) +
+      r(17, 11, 14, 3, HR) + r(16, 13, 16, 2, HR) + r(15, 14, 2, 5, HR) + r(31, 14, 2, 5, HR) + r(19, 10, 11, 1, HR) + r(20, 11, 1, 3, '#9a6a45') +
+      r(18, 17, 4, 1, HR) + r(26, 17, 4, 1, HR) + r(18, 20, 2, 2, '#5a3418') + r(28, 20, 2, 2, '#5a3418') +
+      specs(15, 18, FR, true) + specs(25, 18, FR) + r(23, 20, 2, 1, FR) + smile(27),
+      'girl hano');
+    const hanoArt = hano(false);
+    const hanoSad = hanoArt.replace(smile(27), r(22, 29, 1, 1, K) + r(23, 28, 3, 1, K) + r(26, 29, 1, 1, K) + r(17, 23, 2, 3, '#6fc3ff') + r(29, 23, 2, 3, '#6fc3ff'));
+    const sword = x => b(x, 20, 2, 22, '#dfe7f2') + b(x - 3, 42, 8, 2, '#d4a017') + b(x, 45, 2, 5, BR);
+
+    const bdayArt = svg(44, 36, b(7, 21, 30, 13, P) + r(7, 25, 30, 2, W) + b(11, 13, 22, 7, W) + r(11, 13, 22, 2, '#c9a7ff') +
+      [14, 21, 28].map(x => b(x, 6, 2, 6, Y) + g('flame', r(x, 1, 2, 4, O) + r(x, 3, 2, 2, R))).join(''), 'girl');
+    const flowerArt = svg(20, 30, r(9, 12, 2, 17, '#3fae5a') + r(5, 19, 4, 2, '#3fae5a') + r(11, 23, 4, 2, '#3fae5a') +
+      round(6, 7, 3, 3, P) + round(14, 7, 3, 3, P) + round(10, 3, 3, 2, P) + round(10, 12, 3, 2, P) + round(10, 7, 2, 2, Y), 'girl');
+
+    const FOOD = {
+      shawarma: b(5, 9, 8, 7, W) + r(5, 11, 8, 2, P) + b(4, 5, 10, 4, T) + r(5, 3, 3, 3, BR) + r(8, 2, 3, 4, G) + r(11, 3, 2, 3, R),
+      fries: b(5, 3, 1, 7, Y) + b(8, 2, 1, 8, Y) + b(11, 4, 2, 6, Y) + b(4, 9, 10, 7, R) + r(7, 11, 4, 3, W),
+      burger: b(4, 3, 10, 4, T) + r(6, 4, 1, 1, W) + r(10, 3, 1, 1, W) + b(3, 8, 12, 1, G) + b(3, 10, 12, 3, BR) + r(3, 10, 12, 1, Y) + b(4, 15, 10, 2, T),
+      chicken: b(4, 3, 8, 9, '#e8932f') + b(6, 2, 4, 11, '#e8932f') + r(6, 5, 2, 2, Y) + r(9, 8, 2, 2, BR) + b(12, 12, 2, 2, W) + b(14, 14, 2, 2, W),
+    };
+    const heart = c => svg(9, 8, r(1, 0, 3, 1, c) + r(5, 0, 3, 1, c) + r(0, 1, 9, 3, c) + r(1, 4, 7, 1, c) + r(2, 5, 5, 1, c) + r(3, 6, 3, 1, c) + r(4, 7, 1, 1, c));
+    const cakeArt = svg(44, 36, b(7, 21, 30, 13, P) + r(7, 25, 30, 2, W) + b(11, 13, 22, 7, W) + r(11, 13, 22, 2, '#c9a7ff') + b(21, 6, 2, 6, Y) + r(21, 1, 2, 4, O), 'girl');
+
+    /* ===================== ENGINE ===================== */
+    const $ = s => document.querySelector(s);
+    const scene = $('#scene'), note = $('#note');
+    let timers = [], frame = 0, audio;
+    const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+    function add(tag, text = '', cls = '', parent = scene) {
+      const el = document.createElement(tag);
+      el.textContent = text; el.className = cls; el.dir = 'auto';
+      parent.append(el); return el;
+    }
+    function art(markup, parent = scene) { parent.insertAdjacentHTML('beforeend', markup); return parent.lastElementChild; }
+    const button = (text, fn) => { const el = add('button', text); el.onclick = () => { tune(520, 780); fn(el); }; return el; };
+    const restart = (el, cls) => { el.classList.remove(cls); el.getBoundingClientRect(); el.classList.add(cls); };
+    const bottom = () => later(() => $('#app').scrollTo({ top: 9999, behavior: 'smooth' }), 60);
+
+    function tune(...notes) {
+      if (!SETTINGS.sound) return;
+      try {
+        audio ||= new AudioContext();
+        notes.forEach((f, i) => {
+          const o = audio.createOscillator(), v = audio.createGain(), t = audio.currentTime + i * .08;
+          o.type = 'square'; o.frequency.value = f;
+          v.gain.setValueAtTime(.05, t); v.gain.exponentialRampToValueAtTime(.001, t + .1);
+          o.connect(v).connect(audio.destination); o.start(t); o.stop(t + .1);
+        });
+      } catch (e) { }
+    }
+    function say(text) {
+      note.querySelector('p').textContent = text; note.classList.add('on');
+      later(() => note.classList.remove('on'), 2800);
+    }
+    function party(n = 26) {
+      tune(523, 659, 784, 1047);
+      const colors = [P, Y, '#c9a7ff', W, R];
+      for (let i = 0; i < n; i++) {
+        const s = art(heart(colors[i % 5]), document.body);
+        s.setAttribute('class', 'fall');
+        s.style.left = Math.random() * 94 + 'vw'; s.style.animationDelay = Math.random() * .9 + 's';
+        s.onanimationend = () => s.remove();
+      }
+    }
+    function go(fn, arg) {
+      timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(frame);
+      scene.innerHTML = ''; note.classList.remove('on'); $('#app').scrollTop = 0; fn(arg);
+    }
+
+    /* ===================== SCENES ===================== */
+    function lock() {
+      const L = $('#lock'), input = L.querySelector('input');
+      L.querySelector('header').textContent = SITE.course + '  ' + SITE.name;
+      L.querySelector('h2').textContent = SITE.name;
+      L.querySelector('p').textContent = SITE.note;
+      input.placeholder = SITE.hint;
+      L.querySelector('button').textContent = SITE.button;
+      SITE.units.forEach(t => add('li', t, '', L.querySelector('ul')));
+      L.querySelector('form').onsubmit = e => {
+        e.preventDefault();
+        if (input.value.trim().toLowerCase() !== PASSWORD.toLowerCase()) { L.querySelector('small').textContent = SITE.wrong; return; }
+        input.blur(); L.remove(); document.body.classList.add('open'); party(); go(opening);
+      };
+    }
+
+    function opening() {
+      art(catArt(false, 'walk'));
+      const box = add('div', '', 'box');
+      TEXT.intro.forEach((line, i) => later(() => { add('p', line, '', box); tune(400 + i * 80); }, 1200 + i * 700));
+      later(() => { button(TEXT.start, () => go(adventureTitle)); bottom(); }, 1200 + TEXT.intro.length * 700);
+    }
+
+    /* NEW: adventure title screen */
+    function adventureTitle() {
+      add('h1', TEXT.adventureTitle);
+      add('p', TEXT.adventureSub, 'box');
+      art(catArt(false, 'yay'));
+      button(TEXT.next, () => go(hungerIntro));
+      bottom();
+    }
+
+    /* Hunger intro scene */
+    function hungerIntro() {
+      add('h1', TEXT.hungerIntro);
+      const him = art(hanoSad);
+      him.style.width = '130px';
+      add('p', TEXT.hungerHelp, 'box');
+      later(() => { restart(him, 'shake'); }, 400);
+      button(TEXT.next, () => go(foodGame));
+      bottom();
+    }
+
+    function foodGame() {
+      add('h1', TEXT.gameTitle);
+      const info = add('p', TEXT.gameHint, 'box');
+      const cv = add('canvas');
+      const start = button(TEXT.gameStart, () => { start.remove(); play(cv, info); });
+      say(TEXT.gameNote);
+    }
+
+    const toImage = markup => { const i = new Image(); i.src = 'data:image/svg+xml,' + encodeURIComponent(markup); return i; };
+    const catImg = toImage(catArt(true).replace(/<g class="(up|naw)"/g, '<g display="none"'));
+    const girlImg = toImage(girl(true)), foodImgs = Object.values(FOOD).map(s => toImage(svg(18, 18, s)));
+
+    function play(cv, info) {
+      const w = cv.clientWidth, h = cv.clientHeight, dpr = Math.min(devicePixelRatio, 2);
+      cv.width = w * dpr; cv.height = h * dpr;
+      const c = cv.getContext('2d'); c.scale(dpr, dpr); c.imageSmoothingEnabled = false;
+      const gw = 104, gh = 130, top = h - gh - 18;
+      let x = w / 2, target = x, items = [], got = 0, lost = 0, wait = 0, squash = 0, last = performance.now(), t = 0;
+      const move = e => target = Math.max(gw / 2, Math.min(w - gw / 2, e.clientX - cv.getBoundingClientRect().left));
+      cv.onpointerdown = e => { cv.setPointerCapture(e.pointerId); move(e); };
+      cv.onpointermove = move;
+      const block = (px, py, pw, ph, col) => { c.fillStyle = col; c.fillRect(px, py, pw, ph); };
+
+      function loop(now) {
+        const dt = Math.min((now - last) / 1000, .05); last = now; t += dt; wait -= dt; squash = Math.max(0, squash - dt * 4);
+        const moving = Math.abs(target - x) > 3;
+        x += (target - x) * Math.min(1, dt * 18);
+        const boss = got >= SETTINGS.foodGoal - 1;
+        if (boss) items = items.filter(i => i.boss);
+        if (wait <= 0 && !(boss && items.length)) {
+          items.push({ x: 60 + Math.random() * (w - 120), y: -60, boss, img: boss ? catImg : foodImgs[Math.random() * 4 | 0] }); wait = SETTINGS.spawnEvery;
+        }
+
+        c.clearRect(0, 0, w, h);
+        for (let i = 0; i < 4; i++) {                                   // drifting clouds
+          const cx = (i * 137 + t * (14 + i * 5)) % (w + 90) - 70, cy = 24 + i * 62;
+          block(cx, cy + 10, 66, 16, W); block(cx + 14, cy, 34, 12, W);
+        }
+        block(0, h - 24, w, 24, '#ff9ec7');
+        for (let i = -1; i < w / 32 + 1; i++) block(i * 32 + (t * 30) % 32, h - 24, 16, 8, '#ffd1e6');
+
+        // Draw Joomy first, then items on top so food is always in front
+        const bounce = moving ? Math.abs(Math.sin(t * 14)) * 7 : Math.sin(t * 3) * 2;
+        c.drawImage(girlImg, x - gw / 2 - squash * 5, top - bounce + squash * 9, gw + squash * 10, gh - squash * 9);
+
+        items = items.filter(it => {
+          it.y += SETTINGS.fallSpeed * dt;
+          const z = it.boss ? 120 : 54;
+          c.drawImage(it.img, it.x - z / 2, it.y - z / 2, z, z);
+          if (it.y > top + gh * .68 && it.y < top + gh * .86 && Math.abs(it.x - x) < 52) {
+            got++; squash = 1; tune(660, 990); navigator.vibrate?.(20); return false;
+          }
+          if (it.y > h - 30) {
+            if (it.boss) return false;
+            lost++; tune(200, 140);
+            if (lost % SETTINGS.warnEvery === 0) { say(TEXT.warning); restart(cv, 'shake'); }
+            return false;
+          }
+          return true;
+        });
+
+        info.textContent = `${TEXT.caught}: ${got} / ${SETTINGS.foodGoal}    ${TEXT.dropped}: ${lost}`;
+        if (got >= SETTINGS.foodGoal) return go(foodWin);
+        frame = requestAnimationFrame(loop);
+      }
+      frame = requestAnimationFrame(loop);
+    }
+
+    function foodWin() {
+      party(); tune(150, 110, 90);
+      art(catArt(true, 'fat yay'));
+      add('p', TEXT.gameWin, 'box');
+      button(TEXT.next, () => go(feed));
+    }
+
+    function feed() {
+      add('h1', TEXT.feedTitle);
+      const him = art(hanoArt);
+      him.style.width = '110px';
+      him.style.transition = 'width .5s ease';
+      const out = add('p', '. . .', 'box reply');
+      let n = 0;
+      const give = button(TEXT.feedButton, () => {
+        const bite = art(svg(18, 18, Object.values(FOOD)[n % 4]), document.body);
+        bite.style.cssText = 'position:fixed;left:calc(50% - 25px);top:75vh;width:50px;z-index:5';
+        bite.animate([{ transform: 'none' }, { transform: 'translateY(-42vh) rotate(360deg) scale(.3)' }], 600).onfinish = () => { bite.remove(); restart(him, 'shake'); };
+        // Make Hano bigger and jump happily when fed
+        him.style.width = (110 + (n + 1) * 18) + 'px';
+        restart(him, 'jumpy');
+        out.textContent = TEXT.feedLines[n++];
+        if (n >= TEXT.feedLines.length) { give.remove(); party(); button(TEXT.next, () => go(fight)); bottom(); }
+      });
+    }
+
+    function peek(mood) {
+      document.querySelectorAll('.peek').forEach(x => x.remove());
+      const el = art(mood === 'sad' ? hanoSad : hano(true));
+      el.classList.add('peek', mood);
+    }
+
+    function fight() {
+      add('h1', TEXT.fightTitle);
+      art(hanoArt).style.width = '110px';
+      const row = add('div', '', 'row');
+      const hero = art(svg(56, 60, girlArt.replace(/^<svg[^>]*>|<\/svg>$/g, '') + sword(47)), row);
+      const foe = art(catArt(false, 'no'), row);
+      hero.setAttribute('class', 'girl fighter'); hero.style.width = '45%'; foe.style.width = '45%';
+      const out = add('p', TEXT.fightReady, 'box');
+      let n = 0;
+      const hit = button(TEXT.fightButton, () => {
+        restart(hero, 'lunge'); tune(900, 300, 700);
+        foe.style.opacity = .5; later(() => foe.style.opacity = 1, 180);
+        out.textContent = TEXT.fightHits[Math.min(n, TEXT.fightHits.length - 1)];
+        if (++n < SETTINGS.swordHits) return;
+        out.textContent = TEXT.fightHits.at(-1);
+        hit.remove(); foe.classList.remove('no'); foe.classList.add('flyaway'); party(40);
+        button(TEXT.next, () => go(quiz, 0)); bottom();
+      });
+    }
+
+    function quiz(n) {
+      const item = QUESTIONS[n];
+      if (!item) return go(finale);
+      add('h1', item.q);
+      const pet = art(catArt(false));
+      pet.style.width = '130px';
+      const reply = add('p', '. . .', 'box reply');
+      const arena = add('div', '', 'arena');
+      let calm;
+      const show = a => {
+        reply.textContent = a.reply; restart(reply, 'shake'); clearTimeout(calm); pet.classList.remove('no');
+        if (a.hano) peek(a.hano);
+      };
+      item.answers.forEach(a => {
+        const el = add('button', a.text, '', arena);
+        const no = () => { show(a); tune(220, 160); pet.classList.add('no'); calm = setTimeout(() => pet.classList.remove('no'), 1800); };
+        if (a.run && !a.ok) {
+          // Button escapes by moving down instead of up
+          let down = false;
+          el.className = 'runner';
+          el.onpointerdown = e => {
+            e.preventDefault(); no(); down = !down;
+            el.style.transform = `translateY(${down ? 70 : 5}px)`;
+          };
+        } else el.onclick = () => {
+          if (!a.ok) return no();
+          show(a); pet.classList.add('yay'); party(); arena.remove();
+          button(TEXT.next, () => { document.querySelectorAll('.peek').forEach(x => x.remove()); go(quiz, n + 1); }); bottom();
+        };
+      });
+      if (n === 0) say(TEXT.quizNote);
+    }
+
+    function finale() {
+      party(30);
+      add('h1', TEXT.winTitle);
+      art(catArt(false, 'yay'));
+      add('p', TEXT.rewardIntro, 'box');
+      button(TEXT.openReward, () => {
+        const stage = add('div', '', 'stage');
+        const big = add('p', '', 'huge', stage);
+        TEXT.count.forEach((c, i) => later(() => { big.textContent = c; restart(big, 'huge'); tune(200 + i * 120, 200 + i * 120); }, 1300 + i * 900));
+        const end = 1300 + TEXT.count.length * 900;
+        let him;
+        later(() => { big.textContent = TEXT.reward; restart(big, 'huge'); him = art(hanoArt, stage); him.classList.add('slide'); party(60); }, end);
+        later(() => { him.remove(); art(hano(true), stage).classList.add('jumpy'); party(40); }, end + 1300);
+        later(() => go(cake), end + 4500);
+      });
+    }
+
+    function cake() {
+      const line = add('p', TEXT.cake1, 'box');
+      const him = art(hanoArt);
+      const c = art(bdayArt);
+      const step = (text, ms) => later(() => { line.textContent = text; restart(line, 'shake'); tune(500, 700); }, ms);
+      later(() => { c.classList.add('give'); }, 2200);
+      step(TEXT.cake2, 2600);
+      step(TEXT.cake3, 5200);
+      let done = false;
+      const blown = () => {
+        if (done) return;
+        done = true; c.classList.add('out'); party(50);
+        tune(523, 523, 587, 523, 698, 659);
+        line.textContent = TEXT.blown;
+        scene.querySelectorAll('button').forEach(x => x.remove());
+        later(() => go(flower), 3500);
+      };
+      later(() => {
+        // button(TEXT.blowReady, () => { });    // no mic – just decorative
+        button(TEXT.blowDone, blown);          // manual "I blew them"
+        bottom();
+      }, 5400);
+    }
+
+    function flower() {
+      // No "AND ONE MORE THING..." text — it's hidden
+      const him = art(hanoArt);
+      const f = art(flowerArt); f.classList.add('give');
+      const take = button(TEXT.flowerTake, () => {
+        take.remove(); him.classList.add('run'); tune(400, 500, 600, 700, 800);
+        later(() => {
+          him.remove(); party(60);
+          add('h1', TEXT.birthday);
+          if (SETTINGS.showLetter) add('p', TEXT.message, 'box');
+          // No replay button – she can reload to replay
+          bottom();
+        }, 1500);
+      });
+    }
+
+    /* floating background hearts */
+    for (let i = 0; i < 14; i++) {
+      const s = art(heart([P, W, '#c9a7ff', Y][i % 4]), $('#bg'));
+      s.style.cssText = `left:${i * 7 + 2}%;width:${16 + i % 4 * 7}px;animation-duration:${9 + i % 5 * 2}s;animation-delay:-${i * 1.3}s`;
+    }
+    note.querySelector('i').outerHTML = catArt(false);
+    go(lock);
+  </script>
+</body>
+
+</html>
